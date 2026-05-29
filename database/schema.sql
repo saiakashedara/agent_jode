@@ -1,0 +1,40 @@
+CREATE DATABASE IF NOT EXISTS github_profile_analyzer;
+
+USE github_profile_analyzer;
+
+CREATE TABLE IF NOT EXISTS github_profiles (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  github_id BIGINT UNSIGNED NOT NULL,
+  username VARCHAR(100) NOT NULL,
+  name VARCHAR(255) NULL,
+  avatar_url VARCHAR(500) NULL,
+  profile_url VARCHAR(500) NOT NULL,
+  bio TEXT NULL,
+  company VARCHAR(255) NULL,
+  blog VARCHAR(500) NULL,
+  location VARCHAR(255) NULL,
+  email VARCHAR(255) NULL,
+  public_repos INT UNSIGNED NOT NULL DEFAULT 0,
+  public_gists INT UNSIGNED NOT NULL DEFAULT 0,
+  followers INT UNSIGNED NOT NULL DEFAULT 0,
+  following INT UNSIGNED NOT NULL DEFAULT 0,
+  total_stars INT UNSIGNED NOT NULL DEFAULT 0,
+  total_forks INT UNSIGNED NOT NULL DEFAULT 0,
+  total_open_issues INT UNSIGNED NOT NULL DEFAULT 0,
+  forked_repositories INT UNSIGNED NOT NULL DEFAULT 0,
+  original_repositories INT UNSIGNED NOT NULL DEFAULT 0,
+  top_languages JSON NULL,
+  most_starred_repository JSON NULL,
+  recently_updated_repository JSON NULL,
+  account_created_at DATETIME NULL,
+  github_updated_at DATETIME NULL,
+  analyzed_at DATETIME NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_github_profiles_github_id (github_id),
+  UNIQUE KEY uq_github_profiles_username (username),
+  KEY idx_github_profiles_analyzed_at (analyzed_at),
+  KEY idx_github_profiles_followers (followers),
+  KEY idx_github_profiles_total_stars (total_stars)
+);
